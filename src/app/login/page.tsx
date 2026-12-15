@@ -32,15 +32,13 @@ export default function LoginPage() {
         if (error) throw error;
         window.location.assign("/dashboard");
       }
-    } catch (err) {
-      setMessage(err instanceof Error ? err.message : "Sign-in failed.");
-    } finally { setBusy(false); }
+    } catch (err) { setMessage(err instanceof Error ? err.message : "Sign-in failed."); }
+    finally { setBusy(false); }
   }
 
   async function google() {
     setBusy(true); setMessage("");
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithOAuth({
+    const { error } = await createClient().auth.signInWithOAuth({
       provider: "google",
       options: { redirectTo: window.location.origin + "/auth/callback?next=/dashboard" }
     });
@@ -58,14 +56,14 @@ export default function LoginPage() {
       </div>
       <form onSubmit={submit}>
         <label className="muted">{mode === "password" ? "Email address" : "Mobile number with country code"}</label>
-        <input className="field" required type={mode === "password" ? "email" : "tel"} placeholder={mode === "password" ? "you@example.com" : "+91XXXXXXXXXX"} value={identifier} onChange={e=>setIdentifier(e.target.value)} />
-        {mode === "password" ? <><label className="muted">Password</label><input className="field" required type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} /></> :
+        <input className="field" required type={mode === "password" ? "email" : "tel"} placeholder={mode === "password" ? "you@example.com" : "+234XXXXXXXXXX"} value={identifier} onChange={e=>setIdentifier(e.target.value)} />
+        {mode === "password" ? <><label className="muted">Password</label><input className="field" required type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} /><Link href="/forgot-password" className="muted">Forgot password?</Link></> :
           sent ? <><label className="muted">Verification code</label><input className="field" required inputMode="numeric" autoComplete="one-time-code" value={otp} onChange={e=>setOtp(e.target.value)} /></> : null}
         <button className="btn" disabled={busy}>{busy ? "Please wait…" : mode === "otp" && sent ? "Verify OTP" : mode === "otp" ? "Send OTP" : "Sign in"}</button>
       </form>
       <p className="notice">{message}</p>
       <p className="muted" style={{marginTop:22,fontSize:14}}>New to AOC? <Link href="/signup" style={{color:"#69adff"}}>Create an account</Link></p>
-      <p className="muted" style={{fontSize:12}}>Password login is currently configured for email. Mobile OTP is supported when the Supabase SMS provider is configured.</p>
+      <p className="muted" style={{fontSize:12}}>Email/password, Google OAuth and SMS OTP require the matching providers to be enabled in Supabase.</p>
     </section>
   </main>;
 }
