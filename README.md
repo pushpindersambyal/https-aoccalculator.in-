@@ -27,3 +27,14 @@ Next.js App Router + TypeScript application foundation with Supabase-managed aut
 
 ## Deployment
 Deploy to a Next.js-compatible host and set the same environment variables there. Update Supabase Site URL and allowed redirect URLs to the production domain.
+
+## AOC dashboard development preview
+
+The authenticated dashboard includes an options analytics workspace with
+Overview, Option Chain, Strategy Lab and Watchlist views. The market-data
+endpoint `/api/market/option-chain?symbol=NIFTY` currently uses clearly
+labelled demonstration data for NIFTY, BANKNIFTY and FINNIFTY. It is not live
+exchange data and must not be used for trading.
+
+See [market data integration notes](docs/MARKET-DATA-INTEGRATION.md) before
+connecting a licensed provider. No broker order placement is implemented.
