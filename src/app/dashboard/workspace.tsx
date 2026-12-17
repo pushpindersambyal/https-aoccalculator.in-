@@ -1,3 +1,4 @@
+import "./workspace.css";
 "use client";
 
 import { useMemo, useState } from "react";
