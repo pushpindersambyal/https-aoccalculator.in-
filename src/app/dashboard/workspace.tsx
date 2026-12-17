@@ -1,6 +1,4 @@
 "use client";
-
-import "./workspace.css";
 import SignOutButton from "./sign-out-button";
 
 import { useMemo, useState } from "react";
