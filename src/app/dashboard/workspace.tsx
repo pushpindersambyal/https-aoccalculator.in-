@@ -19,7 +19,8 @@ export default function Workspace() {
   const [symbol, setSymbol] = useState("NIFTY");
   const [spot, setSpot] = useState(23372.4);
   const [capital, setCapital] = useState(100000);
-  const [lots, setLots] = useState(1);\n  const [lotSize, setLotSize] = useState(50);
+  const [lots, setLots] = useState(1);
+  const [lotSize, setLotSize] = useState(50);
   const [entry, setEntry] = useState(150);
   const [stop, setStop] = useState(120);
   const [watch, setWatch] = useState(["NIFTY", "BANKNIFTY", "FINNIFTY"]);
