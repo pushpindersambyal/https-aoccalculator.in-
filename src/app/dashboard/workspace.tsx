@@ -1,5 +1,7 @@
-import "./workspace.css";
 "use client";
+
+import "./workspace.css";
+import SignOutButton from "./sign-out-button";
 
 import { useMemo, useState } from "react";
 
@@ -34,7 +36,7 @@ export default function Workspace() {
   return <main className="workspace">
     <header className="workTop">
       <div><div className="workBrand">AOC <span>MARKET INTELLIGENCE</span></div><div className="workSub">Options analytics workspace</div></div>
-      <div className="topRight"><span className="demoPill">DEMO DATA · NOT LIVE</span><span className="marketPill"><i/> Market session template</span></div>
+      <div className="topRight"><span className="demoPill">DEMO DATA · NOT LIVE</span><span className="marketPill"><i/> Market session template</span><SignOutButton /></div>
     </header>
     <div className="workBody">
       <aside className="sideNav"><div className="sideLabel">WORKSPACE</div>{(["Overview","Option Chain","Strategy Lab","Watchlist"] as Tab[]).map(x=><button key={x} className={tab===x?"sideItem active":"sideItem"} onClick={()=>setTab(x)}>{x==="Overview"?"◫":x==="Option Chain"?"▤":x==="Strategy Lab"?"⌁":"☆"} <span>{x}</span></button>)}<div className="sideFoot">Data connection<br/><b>Not configured</b><p>Connect a licensed NSE data provider to enable live quotes.</p></div></aside>
