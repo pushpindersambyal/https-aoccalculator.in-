@@ -31,7 +31,7 @@ export default function Workspace() {
     fetch(`/api/market/option-chain?symbol=${symbol}`, { signal: controller.signal, cache: "no-store" })
       .then(async response => { if (!response.ok) throw new Error("Market data request failed"); return response.json(); })
       .then(data => { setRows(data.rows); setSpot(data.spot); setDataMessage(data.disclaimer); })
-      .catch(error => { if (error.name !== "AbortError") setDataMessage("Demo API unavailable. Displaying built-in sample values."); });
+      .catch(error => { if (!(error instanceof Error) || error.name !== "AbortError") setDataMessage("Demo API unavailable. Displaying built-in sample values."); });
     return () => controller.abort();
   }, [symbol]);
   const pcr = useMemo(() => rows.reduce((a, r) => a + r.peOi, 0) / rows.reduce((a, r) => a + r.ceOi, 0), [rows]);
