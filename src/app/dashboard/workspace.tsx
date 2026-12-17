@@ -17,16 +17,26 @@ const fmt = (n: number) => new Intl.NumberFormat("en-IN", { maximumFractionDigit
 export default function Workspace() {
   const [tab, setTab] = useState<Tab>("Overview");
   const [symbol, setSymbol] = useState("NIFTY");
-  const [spot, setSpot] = useState(23372.4);\n  const [rows, setRows] = useState(sampleRows);\n  const [dataMessage, setDataMessage] = useState("Loading demonstration data...");
+  const [spot, setSpot] = useState(23372.4);
+  const [rows, setRows] = useState(sampleRows);
+  const [dataMessage, setDataMessage] = useState("Loading demonstration data...");
   const [capital, setCapital] = useState(100000);
   const [lots, setLots] = useState(1);
   const [lotSize, setLotSize] = useState(50);
   const [entry, setEntry] = useState(150);
   const [stop, setStop] = useState(120);
   const [watch, setWatch] = useState(["NIFTY", "BANKNIFTY", "FINNIFTY"]);
-  useEffect(() => {\n    const controller = new AbortController();\n    fetch(`/api/market/option-chain?symbol=${symbol}`, { signal: controller.signal, cache: "no-store" })\n      .then(async response => { if (!response.ok) throw new Error("Market data request failed"); return response.json(); })\n      .then(data => { setRows(data.rows); setSpot(data.spot); setDataMessage(data.disclaimer); })\n      .catch(error => { if (error.name !== "AbortError") setDataMessage("Demo API unavailable. Displaying built-in sample values."); });\n    return () => controller.abort();\n  }, [symbol]);\n  const pcr = useMemo(() => rows.reduce((a, r) => a + r.peOi, 0) / rows.reduce((a, r) => a + r.ceOi, 0), [rows]);
-  const maxPain = useMemo(() => sampleRows.reduce((best, row) => {
-    const pain = sampleRows.reduce((sum, other) => sum + other.ceOi * Math.max(0, row.strike - other.strike) + other.peOi * Math.max(0, other.strike - row.strike), 0);
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`/api/market/option-chain?symbol=${symbol}`, { signal: controller.signal, cache: "no-store" })
+      .then(async response => { if (!response.ok) throw new Error("Market data request failed"); return response.json(); })
+      .then(data => { setRows(data.rows); setSpot(data.spot); setDataMessage(data.disclaimer); })
+      .catch(error => { if (error.name !== "AbortError") setDataMessage("Demo API unavailable. Displaying built-in sample values."); });
+    return () => controller.abort();
+  }, [symbol]);
+  const pcr = useMemo(() => rows.reduce((a, r) => a + r.peOi, 0) / rows.reduce((a, r) => a + r.ceOi, 0), [rows]);
+  const maxPain = useMemo(() => rows.reduce((best, row) => {
+    const pain = rows.reduce((sum, other) => sum + other.ceOi * Math.max(0, row.strike - other.strike) + other.peOi * Math.max(0, other.strike - row.strike), 0);
     return pain < best.pain ? { strike: row.strike, pain } : best;
   }, { strike: 0, pain: Infinity }).strike, [rows]);
   const risk = Math.max(0, (entry - stop) * lotSize * lots);
