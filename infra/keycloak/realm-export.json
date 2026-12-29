@@ -2,7 +2,7 @@
   "realm": "marketpulse",
   "enabled": true,
   "displayName": "MarketPulse Pro",
-  "registrationAllowed": false,
+  "registrationAllowed": true,
   "loginWithEmailAllowed": true,
   "duplicateEmailsAllowed": false,
   "resetPasswordAllowed": true,
@@ -99,5 +99,17 @@
         }
       ]
     }
-  ]
+  ],
+  "defaultRole": {
+    "name": "default-roles-marketpulse",
+    "description": "Default roles for new MarketPulse users",
+    "composite": true,
+    "clientRole": false,
+    "containerId": "marketpulse",
+    "composites": {
+      "realm": [
+        "free"
+      ]
+    }
+  }
 }
