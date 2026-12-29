@@ -37,7 +37,10 @@
       ],
       "attributes": {
         "pkce.code.challenge.method": "S256"
-      }
+      },
+      "defaultClientScopes": [
+        "marketpulse-api-audience"
+      ]
     },
     {
       "clientId": "marketpulse-android",
@@ -53,7 +56,10 @@
       "webOrigins": [],
       "attributes": {
         "pkce.code.challenge.method": "S256"
-      }
+      },
+      "defaultClientScopes": [
+        "marketpulse-api-audience"
+      ]
     },
     {
       "clientId": "marketpulse-api",
@@ -64,8 +70,35 @@
       "standardFlowEnabled": false,
       "directAccessGrantsEnabled": false,
       "serviceAccountsEnabled": false,
-      "protocol": "openid-connect"
+      "protocol": "openid-connect",
+      "defaultClientScopes": [
+        "marketpulse-api-audience"
+      ]
     }
   ],
-  "users": []
+  "users": [],
+  "clientScopes": [
+    {
+      "name": "marketpulse-api-audience",
+      "description": "Adds the MarketPulse API audience to access tokens",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "marketpulse-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "marketpulse-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ]
 }
