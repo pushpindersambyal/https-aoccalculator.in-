@@ -24,10 +24,10 @@
 2. Run `docker compose --env-file infra/.env -f infra/docker-compose.yml up -d`.
 3. Open Keycloak at `http://localhost:8080`, sign in to the admin console, select realm `marketpulse`.
 4. The API client is registered as a confidential resource/audience identifier. No client secret is needed for the bearer-token verification shown here; add a generated secret only if you later implement a separate server-to-server OAuth client.
-5. Create test users and assign realm role `free`, `premium` or `admin`. Disable public self-registration until entitlement/payment provisioning is implemented.
+5. The realm import enables self-registration and configures the default composite role to grant `free`. Verify the default role assignment in the Keycloak admin console after import. Assign `premium` only through trusted admin/payment provisioning; grant `admin` only to platform administrators.
 6. Configure the Next.js and FastAPI environment variables from the respective `.env.example` files.
 7. Run the API: `cd backend && python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && uvicorn app.main:app --reload`.
-8. Install `keycloak-js` in the Next.js app and wrap the application in `AuthProvider`. Mount this provider once in the root client layout.
+8. From the `web` directory run `npm install`, copy `.env.example` to `.env.local`, then run `npm run dev`. The Next.js app is served at `http://localhost:3000`. The root layout already mounts `AuthProvider`; the Login and Create account buttons use Keycloak-hosted authentication pages. Account recovery is available from the Keycloak login page when `resetPasswordAllowed` is enabled.
 9. Install `react-native-app-auth` and `react-native-keychain` in the native app; configure Android intent filters and iOS URL schemes to match the registered redirect URI.
 
 ## Production checklist
