@@ -21,7 +21,7 @@
 ## Local setup
 
 1. Copy `infra/.env.example` to `infra/.env` (create it) and set a unique admin password. Do not commit secrets.
-2. Run `docker compose -f infra/docker-compose.yml up -d`.
+2. Run `docker compose --env-file infra/.env -f infra/docker-compose.yml up -d`.
 3. Open Keycloak at `http://localhost:8080`, sign in to the admin console, select realm `marketpulse`.
 4. The API client is registered as a confidential resource/audience identifier. No client secret is needed for the bearer-token verification shown here; add a generated secret only if you later implement a separate server-to-server OAuth client.
 5. Create test users and assign realm role `free`, `premium` or `admin`. Disable public self-registration until entitlement/payment provisioning is implemented.
@@ -50,4 +50,4 @@
 - `GET /api/v1/market/demo`: any authenticated role.
 - `GET /api/v1/admin/health`: admin only.
 
-The code in this starter is an integration scaffold. Before production launch, pin dependency versions, add automated tests, configure deployment secrets and health monitoring, and complete the Keycloak audience/role mapper configuration.
+The code in this starter is an integration scaffold. The compose file uses Keycloak `start-dev` and is for local development only. Before production launch, use a supported production Keycloak deployment with PostgreSQL, pin dependency versions, add automated tests, configure deployment secrets and health monitoring, and validate the audience/role mapper configuration end to end.
