@@ -3,6 +3,7 @@
 import Keycloak from "keycloak-js";
 
 let instance: Keycloak | undefined;
+let initPromise: Promise<Keycloak> | undefined;
 
 export function keycloakClient(): Keycloak {
   if (typeof window === "undefined") throw new Error("Keycloak is browser-only");
@@ -16,13 +17,15 @@ export function keycloakClient(): Keycloak {
   return instance;
 }
 
-/** Initialize once from a client-side provider. Tokens remain in memory, not localStorage. */
-export async function initializeKeycloak(): Promise<Keycloak> {
-  const kc = keycloakClient();
-  if (!kc.didInitialize) {
-    await kc.init({ onLoad: "check-sso", pkceMethod: "S256", checkLoginIframe: false });
+/** Initialize once. keycloak-js keeps tokens in memory, not localStorage. */
+export function initializeKeycloak(): Promise<Keycloak> {
+  if (!initPromise) {
+    const kc = keycloakClient();
+    initPromise = kc.init({ onLoad: "check-sso", pkceMethod: "S256", checkLoginIframe: false })
+      .then(() => kc)
+      .catch((error) => { initPromise = undefined; throw error; });
   }
-  return kc;
+  return initPromise;
 }
 
 export async function apiFetch(path: string, init: RequestInit = {}) {
