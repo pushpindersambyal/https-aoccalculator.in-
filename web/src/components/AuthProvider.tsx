@@ -43,7 +43,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     ready, authenticated, email, roles,
     login: () => keycloakClient().login({}),
     register: () => keycloakClient().register({}),
-    resetPassword: () => keycloakClient().login({ action: "UPDATE_PASSWORD" }),
+    resetPassword: () => keycloakClient().login({}),
     logout: () => keycloakClient().logout({ redirectUri: window.location.origin }),
   };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
