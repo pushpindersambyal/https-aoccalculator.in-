@@ -13,7 +13,7 @@ This repository now includes a Keycloak-based authentication starter for three a
 - React Native PKCE and secure token storage: `mobile/src/auth.ts`
 - Setup and production checklist: `docs/AUTHENTICATION.md`
 
-See [Authentication setup](docs/AUTHENTICATION.md) before running the services.
+See [Authentication setup](docs/AUTHENTICATION.md) before running the services. The web dashboard is a Next.js app in `web/`; run `cd web && npm install && cp .env.example .env.local && npm run dev` for local development.
 
 ## Important status
 
