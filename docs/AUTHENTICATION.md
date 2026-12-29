@@ -23,7 +23,7 @@
 1. Copy `infra/.env.example` to `infra/.env` (create it) and set a unique admin password. Do not commit secrets.
 2. Run `docker compose -f infra/docker-compose.yml up -d`.
 3. Open Keycloak at `http://localhost:8080`, sign in to the admin console, select realm `marketpulse`.
-4. Replace the placeholder API client secret in the realm configuration with a generated secret if an API confidential client is needed for service-to-service flows. The user access-token verification shown here does not use that secret.
+4. The API client is registered as a confidential resource/audience identifier. No client secret is needed for the bearer-token verification shown here; add a generated secret only if you later implement a separate server-to-server OAuth client.
 5. Create test users and assign realm role `free`, `premium` or `admin`. Disable public self-registration until entitlement/payment provisioning is implemented.
 6. Configure the Next.js and FastAPI environment variables from the respective `.env.example` files.
 7. Run the API: `cd backend && python -m venv .venv && . .venv/bin/activate && pip install -r requirements.txt && uvicorn app.main:app --reload`.
